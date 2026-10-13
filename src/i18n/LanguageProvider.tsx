@@ -292,7 +292,8 @@ function translateDocument(language: Language, originalTexts: Map<Text, string>,
       else if (language === "hi" && current !== translate(saved, "hi") && current !== saved) originalTexts.set(textNode, current);
       else if (language === "en" && current !== saved && current !== translate(saved, "hi")) originalTexts.set(textNode, current);
       const original = originalTexts.get(textNode) || current;
-      textNode.nodeValue = translate(original, language);
+      const translated = translate(original, language);
+      if (textNode.nodeValue !== translated) textNode.nodeValue = translated;
     }
     node = walker.nextNode();
   }
@@ -302,7 +303,8 @@ function translateDocument(language: Language, originalTexts: Map<Text, string>,
       const value = element.getAttribute(attribute);
       if (value === null) continue;
       if (!attributes.has(attribute)) attributes.set(attribute, value);
-      element.setAttribute(attribute, translate(attributes.get(attribute) || value, language));
+      const translated = translate(attributes.get(attribute) || value, language);
+      if (value !== translated) element.setAttribute(attribute, translated);
     }
     originalAttributes.set(element, attributes);
   });
