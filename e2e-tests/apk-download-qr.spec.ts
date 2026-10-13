@@ -12,8 +12,8 @@ test("configure an APK download QR code in settings", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
 
   const apkUrl = "https://downloads.example.com/fabrimate-circle.apk";
-  await page.getByLabel("APK or app access URL").fill(apkUrl);
+  await page.getByLabel("APK download URL").fill(apkUrl);
 
-  await expect(page.getByAltText("QR code for FabriMate Circle app access")).toBeVisible();
+  await expect(page.getByAltText("QR code for the FabriMate Circle APK download")).toBeVisible();
   await expect(page.getByRole("link", { name: "Download APK" })).toHaveAttribute("href", apkUrl);
 });
