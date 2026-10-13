@@ -1,0 +1,19 @@
+{
+  "name": "FabriMate Circle",
+  "short_name": "FabriMate",
+  "description": "Professional metal fabrication calculations, stock management, BOMs, and quotations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070d15",
+  "theme_color": "#071a2e",
+  "icons": [
+    {
+      "src": "/fabrimate-circle-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
