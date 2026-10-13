@@ -1,27 +1,6 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Wrench } from "lucide-react";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
-      </div>
-    </div>
-  );
-};
-
-export default NotFound;
+export default function NotFound() {
+  return <div className="grid min-h-screen place-items-center bg-[#eef2f5] p-6"><div className="max-w-md rounded-3xl border border-[#d9e3e9] bg-white p-10 text-center shadow-sm"><span className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#173956] text-[#e2a33a]"><Wrench className="size-6" /></span><p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-[#1f7181]">Route not found</p><h1 className="mt-2 text-5xl font-bold text-[#10263e]">404</h1><p className="mt-3 text-[#71869a]">That workshop page does not exist. Return to the dashboard to keep working.</p><Link to="/" className="mt-6 inline-flex rounded-xl bg-[#e2a33a] px-5 py-3 text-sm font-bold text-[#10263e] hover:bg-[#c98d2b]">Back to dashboard</Link></div></div>;
+}
