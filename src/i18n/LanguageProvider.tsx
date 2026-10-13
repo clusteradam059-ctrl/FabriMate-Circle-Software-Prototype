@@ -132,6 +132,15 @@ const translations: Record<string, string> = {
   "WORKSPACE CONTROL": "वर्कस्पेस नियंत्रण",
   "Tune material defaults and protect your local records. Data remains on this browser/device only.": "मटेरियल डिफॉल्ट सेट करें और लोकल रिकॉर्ड सुरक्षित रखें। डेटा केवल इसी ब्राउज़र/डिवाइस पर रहता है।",
   "About Developer": "डेवलपर के बारे में",
+  "MOBILE ACCESS": "मोबाइल एक्सेस",
+  "Scan to download the APK": "APK डाउनलोड करने के लिए स्कैन करें",
+  "Add the hosted FabriMate Circle APK link to create a scannable download QR code for phones and tablets.": "फोन और टैबलेट के लिए स्कैन करने योग्य डाउनलोड QR कोड बनाने हेतु होस्ट किया गया FabriMate Circle APK लिंक जोड़ें।",
+  "APK download URL": "APK डाउनलोड URL",
+  "Use a public HTTPS link to the APK file or its download page. The link is saved only in this browser.": "APK फ़ाइल या उसके डाउनलोड पेज का सार्वजनिक HTTPS लिंक उपयोग करें। लिंक केवल इसी ब्राउज़र में सेव होता है।",
+  "Download APK": "APK डाउनलोड करें",
+  "Open link": "लिंक खोलें",
+  "Enter a valid APK URL to generate the QR code.": "QR कोड बनाने के लिए मान्य APK URL दर्ज करें।",
+  "QR code for the FabriMate Circle APK download": "FabriMate Circle APK डाउनलोड के लिए QR कोड",
   "ABOUT DEVELOPER": "डेवलपर के बारे में",
   "Contact developer": "डेवलपर से संपर्क करें",
   "Copy email": "ईमेल कॉपी करें",
@@ -287,9 +296,9 @@ function translateDocument(language: Language, originalTexts: Map<Text, string>,
     }
     node = walker.nextNode();
   }
-  document.querySelectorAll<HTMLElement>("[placeholder], [aria-label], [title]").forEach(element => {
+  document.querySelectorAll<HTMLElement>("[placeholder], [aria-label], [title], [alt]").forEach(element => {
     const attributes = originalAttributes.get(element) || new Map<string, string>();
-    for (const attribute of ["placeholder", "aria-label", "title"]) {
+    for (const attribute of ["placeholder", "aria-label", "title", "alt"]) {
       const value = element.getAttribute(attribute);
       if (value === null) continue;
       if (!attributes.has(attribute)) attributes.set(attribute, value);
