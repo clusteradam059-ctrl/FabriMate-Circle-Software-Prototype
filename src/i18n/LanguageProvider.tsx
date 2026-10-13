@@ -13,6 +13,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const translations: Record<string, string> = {
   "Dashboard": "डैशबोर्ड",
+  "Fabrication OS": "फैब्रिकेशन OS",
   "Workshop overview": "वर्कशॉप अवलोकन",
   "Metal Calculators": "मेटल कैलकुलेटर",
   "Weight & cost tools": "वज़न और लागत टूल",
@@ -141,7 +142,7 @@ const translations: Record<string, string> = {
   "optional HTTPS URL": "वैकल्पिक HTTPS URL",
   "ABOUT THIS APP": "ऐप के बारे में",
   "A focused toolkit for fabrication teams.": "फैब्रिकेशन टीमों के लिए एक केंद्रित टूलकिट।",
-  "Metal Fabrication Calculator brings together dependable metal weight calculations, fabrication planning, material management, and job costing in one local-first workspace.": "Metal Fabrication Calculator भरोसेमंद मेटल वज़न गणना, फैब्रिकेशन प्लानिंग, मटेरियल मैनेजमेंट और जॉब कॉस्टिंग को एक लोकल-फर्स्ट वर्कस्पेस में जोड़ता है।",
+  "FabriMate Circle brings together dependable metal weight calculations, fabrication planning, material management, and job costing in one local-first workspace.": "FabriMate Circle भरोसेमंद मेटल वज़न गणना, फैब्रिकेशन प्लानिंग, मटेरियल मैनेजमेंट और जॉब कॉस्टिंग को एक लोकल-फर्स्ट वर्कस्पेस में जोड़ता है।",
   "Workshop details": "वर्कशॉप विवरण",
   "Defaults & thresholds": "डिफॉल्ट और थ्रेशोल्ड",
   "Material density presets": "मटेरियल घनत्व प्रीसेट",
@@ -153,6 +154,7 @@ const translations: Record<string, string> = {
   "Reset all data": "सारा डेटा रीसेट करें",
   "What is stored here?": "यहां क्या सेव है?",
   "Developed by": "डेवलपर",
+  "Local-first fabrication tools": "लोकल-फर्स्ट फैब्रिकेशन टूल्स",
   "PRODUCTION PLANNING": "उत्पादन योजना",
   "Cutting lists & BOM": "कटिंग लिस्ट और BOM",
   "Build a reusable material list, then see length, theoretical weight, wastage, and pricing together.": "दोबारा उपयोग योग्य मटेरियल लिस्ट बनाएं और लंबाई, सैद्धांतिक वज़न, वेस्टेज और कीमत साथ देखें।",
@@ -309,6 +311,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language === "hi" ? "hi" : "en";
+    document.title = "FabriMate Circle";
     let translating = false;
     const applyTranslations = () => {
       if (translating) return;

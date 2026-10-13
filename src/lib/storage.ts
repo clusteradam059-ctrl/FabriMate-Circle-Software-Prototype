@@ -9,7 +9,7 @@ export const defaultMaterials: MaterialPreset[] = [
   { id: "brass", name: "Brass", density: 8500, grade: "C360", color: "#d59a38" },
 ];
 
-export const defaultSettings: AppSettings = { defaultLengthUnit: "mm", lowStockQuantity: 5, lowStockWeightKg: 25, defaultWastagePercent: 3, defaultKerfMm: 2, defaultAllowanceMm: 5, workshopName: "ForgeLine Fabrication", workshopPhone: "+91 98765 43210", workshopAddress: "Industrial Estate, Pune, Maharashtra", nextQuoteNumber: 1004, developerName: "Mr. NISHANT KUWAR & PANKAJ PANDIT", developerEmail: "nishantbhumiharbro@gmail.com", developerImageUrl: "" };
+export const defaultSettings: AppSettings = { defaultLengthUnit: "mm", lowStockQuantity: 5, lowStockWeightKg: 25, defaultWastagePercent: 3, defaultKerfMm: 2, defaultAllowanceMm: 5, workshopName: "FabriMate Circle Fabrication", workshopPhone: "+91 98765 43210", workshopAddress: "Industrial Estate, Pune, Maharashtra", nextQuoteNumber: 1004, developerName: "Mr. NISHANT KUWAR & PANKAJ PANDIT", developerEmail: "nishantbhumiharbro@gmail.com", developerImageUrl: "" };
 export function uid(prefix = "id") { return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`; }
 export function emptyData(): AppData { return { version: 1, materialPresets: defaultMaterials, calculatorJobs: [], boms: [], stockItems: [], transactions: [], quotations: [], sectionPresets: [], settings: defaultSettings }; }
 
