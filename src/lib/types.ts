@@ -138,6 +138,9 @@ export interface AppSettings {
   workshopPhone: string;
   workshopAddress: string;
   nextQuoteNumber: number;
+  developerName: string;
+  developerEmail: string;
+  developerImageUrl: string;
 }
 
 export interface SectionPreset {
